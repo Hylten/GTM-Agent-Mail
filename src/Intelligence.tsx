@@ -151,7 +151,7 @@ export const IntelligenceArchive: React.FC<{
                 </span>
               </button>
               <a 
-                href={waLink("Hej Jonas! Jag vill boka 5 min om GTM Agent Mail.")}
+                href={waLink(t(i18n.waBook))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-8 py-4 border border-white/20 text-white/70 text-[10px] uppercase tracking-[4px] font-black hover:border-white/40 hover:text-white transition-colors"
@@ -378,7 +378,7 @@ export const IntelligenceArticle: React.FC<{
 
           <div className="grid md:grid-cols-2 gap-8">
             <a 
-              href={waLink(`Hej Jonas! Jag läste '${article.title}' på GTM Agent Mail.`)}
+              href={waLink(`${t(i18n.waReadPrefix)}${article.title}${t(i18n.waReadSuffix)}`)}
               target="_blank"
               rel="noopener noreferrer"
               className="block p-8 border border-white/10 hover:border-[#C4A265]/30 bg-white/[0.02] transition-all group"

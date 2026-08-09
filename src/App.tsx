@@ -290,13 +290,13 @@ export default function App() {
           </a>
           <div className="hidden md:flex gap-8 text-[10px] uppercase tracking-[4px] text-white/70 items-center">
             <a href="#alpha" className="hover:text-white transition-colors duration-500">GTM AGENT MAIL</a>
-            <a href="#studio" className="hover:text-white transition-colors duration-500">TJÄNSTER</a>
-            <a href="#apply" className="hover:text-white transition-colors duration-500">KONTAKT</a>
+            <a href="#studio" className="hover:text-white transition-colors duration-500">{t(ui.nav.expansion)}</a>
+            <a href="#apply" className="hover:text-white transition-colors duration-500">{t(ui.nav.audit)}</a>
             <a href="#/intelligence" className={`hover:text-white transition-colors duration-500 ${currentHash.startsWith('#/intelligence') ? 'text-[#C4A265] font-black' : ''}`}>INTELLIGENCE</a>
           </div>
         </div>
         <div className="hidden md:flex gap-6 text-[10px] uppercase tracking-[4px] text-white/70 items-center">
-          <a href={waLink(`Hej Jonas! Jag vill boka 5 min om GTM Agent Mail.`)} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-500" aria-label={t(ui.nav.shareContact)}>{t(ui.nav.shareContact)}</a>
+          <a href={waLink(t(ui.qualification.whatsappMessage))} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-500" aria-label={t(ui.nav.shareContact)}>{t(ui.nav.shareContact)}</a>
           <span className="text-white/10" aria-hidden="true">|</span>
           <a 
             href="/GTM-Agent-Mail/contact.vcf"
@@ -350,14 +350,14 @@ export default function App() {
       {showMobileMenu && (
         <div className="fixed inset-0 bg-dark/95 z-[90] md:hidden flex flex-col items-center justify-center gap-8 backdrop-blur-md" onClick={() => setShowMobileMenu(false)}>
           <button className="absolute top-8 right-8 text-white/85 hover:text-white text-xl" onClick={() => setShowMobileMenu(false)}>✕</button>
-          <a href={waLink("Hej Jonas! Jag vill boka 5 min om GTM Agent Mail.")} target="_blank" rel="noopener noreferrer" className="text-[11px] uppercase tracking-[6px] text-white/85 hover:text-white transition-colors">Share contact</a>
+          <a href={waLink(t(ui.qualification.whatsappMessage))} target="_blank" rel="noopener noreferrer" className="text-[11px] uppercase tracking-[6px] text-white/85 hover:text-white transition-colors">Share contact</a>
           <a href="https://hylten.github.io/GTM-Agent-Mail/contact.vcf" download className="text-[11px] uppercase tracking-[6px] text-white/85 hover:text-white transition-colors">Save contact</a>
           <button onClick={() => { setShowMobileMenu(false); setShowQr(true); window.location.hash = 'qr'; }} className="text-[11px] uppercase tracking-[6px] text-white/85 hover:text-white transition-colors">QR Code</button>
-          <a href={waLink("Hej Jonas! Jag vill boka 5 min om GTM Agent Mail.")} target="_blank" rel="noopener noreferrer" className="text-[11px] uppercase tracking-[6px] text-[#C4A265] hover:text-white transition-colors font-bold">Contact</a>
+          <a href={waLink(t(ui.qualification.whatsappMessage))} target="_blank" rel="noopener noreferrer" className="text-[11px] uppercase tracking-[6px] text-[#C4A265] hover:text-white transition-colors font-bold">Contact</a>
           <div className="w-12 h-px bg-white/10 my-4"></div>
           <a href="#alpha" onClick={() => { setShowMobileMenu(false); window.location.hash = "#/"; }} className="text-[11px] uppercase tracking-[6px] text-white/75 hover:text-white transition-colors">GTM Agent Mail</a>
-          <a href="#studio" onClick={() => { setShowMobileMenu(false); window.location.hash = "#/"; }} className="text-[11px] uppercase tracking-[6px] text-white/75 hover:text-white transition-colors">Tjänster</a>
-          <a href="#apply" onClick={() => { setShowMobileMenu(false); window.location.hash = "#/"; }} className="text-[11px] uppercase tracking-[6px] text-white/75 hover:text-white transition-colors">Kontakt</a>
+          <a href="#studio" onClick={() => { setShowMobileMenu(false); window.location.hash = "#/"; }} className="text-[11px] uppercase tracking-[6px] text-white/75 hover:text-white transition-colors">{t(ui.nav.expansion)}</a>
+          <a href="#apply" onClick={() => { setShowMobileMenu(false); window.location.hash = "#/"; }} className="text-[11px] uppercase tracking-[6px] text-white/75 hover:text-white transition-colors">{t(ui.nav.audit)}</a>
           <a href="#/intelligence" onClick={() => setShowMobileMenu(false)} className="text-[11px] uppercase tracking-[6px] text-[#C4A265] hover:text-white transition-colors font-bold">Intelligence</a>
         </div>
       )}
@@ -404,10 +404,10 @@ export default function App() {
                   {t(ui.hero.subtitle)}
                 </p>
                 <p className="text-white/60 text-base md:text-lg max-w-3xl leading-relaxed mb-4">
-                  Vi bygger AI-drivna outbound-system som hittar rätt prospekt, researchar dem, personaliserar kommunikationen och skapar nya säljmöten.
+                  {t(ui.hero.intro1)}
                 </p>
                 <p className="text-white/60 text-base md:text-lg max-w-3xl leading-relaxed mb-8">
-                  När det behövs hjälper vi även säljteamet att faktiskt bearbeta och följa upp pipelinen.
+                  {t(ui.hero.intro2)}
                 </p>
                 <div className="mb-12">
                    <span className="font-mono text-[12px] text-white/70 uppercase tracking-[0.15em]">GTM_ENGINEERING: OUTBOUND | AI-PERSONALIZED | HUMAN BDR FOLLOW-UP</span>
@@ -421,15 +421,15 @@ export default function App() {
                     rel="noopener noreferrer"
                     className="group px-8 py-4 border border-white/20 hover:border-[#C4A265] transition-all duration-500 text-[10px] uppercase tracking-[4px] font-bold flex items-center gap-3 backdrop-blur-sm"
                   >
-                    Boka 5 min på telefon <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                    {t(ui.hero.ctaBook)} <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </a>
                   <a 
-                    href={waLink("Hej Jonas! Jag vill boka 5 min om GTM Agent Mail.")}
+                    href={waLink(t(ui.qualification.whatsappMessage))}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group px-8 py-4 border border-white/20 hover:border-[#C4A265] transition-all duration-500 text-[10px] uppercase tracking-[4px] font-bold flex items-center gap-3 backdrop-blur-sm"
                   >
-                    Skriv på WhatsApp <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                    {t(ui.hero.ctaWhatsApp)} <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </a>
                 </div>
               </div>
@@ -460,8 +460,8 @@ export default function App() {
             <div className="grid md:grid-cols-3">
               {[
                 { icon: <Terminal className="text-white/80 mb-8" size={32} />, title: t(ui.values.pillar1Title), desc: t(ui.values.pillar1Desc), href: "#studio" },
-                { icon: <Zap className="text-white/80 mb-8" size={32} />, title: "Sales Accountability", desc: t(ui.values.pillar2Desc), href: "#studio" },
-                { icon: <Shield className="text-white/80 mb-8" size={32} />, title: "Human BDR Follow-up", desc: t(ui.values.pillar3Desc), href: "#studio" }
+                { icon: <Zap className="text-white/80 mb-8" size={32} />, title: t(ui.values.pillar2Title), desc: t(ui.values.pillar2Desc), href: "#studio" },
+                { icon: <Shield className="text-white/80 mb-8" size={32} />, title: t(ui.values.pillar3Title), desc: t(ui.values.pillar3Desc), href: "#studio" }
               ].map((v, i) => (
                   <Reveal delay={i * 0.1} key={i}>
                   <div 
@@ -568,12 +568,12 @@ export default function App() {
               </Reveal>
               <div className="grid md:grid-cols-3 mb-24">
                 {[
-                  { icon: <Target size={22} />, label: "Hitta", desc: t(ui.founderProtocol.opReview) },
-                  { icon: <Search size={22} />, label: "Researcha", desc: t(ui.founderProtocol.opValidation) },
-                  { icon: <PenTool size={22} />, label: "Personalisera", desc: t(ui.founderProtocol.strategicClosing) },
-                  { icon: <Phone size={22} />, label: "Kontakta", desc: t(ui.founderProtocol.strategicClosingDesc) },
-                  { icon: <RefreshCw size={22} />, label: "Följ upp", desc: "Systematiska uppföljningar tills prospektet svarar." },
-                  { icon: <CalendarCheck size={22} />, label: "Boka möte", desc: "Kvalificerade möten bokas in i er kalender." }
+                  { icon: <Target size={22} />, label: t(ui.founderProtocol.stepFind), desc: t(ui.founderProtocol.opReview) },
+                  { icon: <Search size={22} />, label: t(ui.founderProtocol.stepResearch), desc: t(ui.founderProtocol.opValidation) },
+                  { icon: <PenTool size={22} />, label: t(ui.founderProtocol.stepPersonalize), desc: t(ui.founderProtocol.strategicClosing) },
+                  { icon: <Phone size={22} />, label: t(ui.founderProtocol.stepReachOut), desc: t(ui.founderProtocol.strategicClosingDesc) },
+                  { icon: <RefreshCw size={22} />, label: t(ui.founderProtocol.stepFollowUpLabel), desc: t(ui.founderProtocol.stepFollowUp) },
+                  { icon: <CalendarCheck size={22} />, label: t(ui.founderProtocol.stepBookLabel), desc: t(ui.founderProtocol.stepBook) }
                 ].map((f, i) => (
                   <Reveal delay={i * 0.1} key={i}>
                     <div className={`p-12 flex flex-col items-center text-center h-full ${i % 3 < 2 ? 'md:border-r border-white/10' : ''}`}>
@@ -617,7 +617,7 @@ export default function App() {
                  
                  <div className="flex flex-col gap-4 mb-8">
                    <div className="text-sm font-medium text-white/80 uppercase tracking-[2px]">
-                       <span className="text-[#C4A265] font-bold">GTM ENGINEERING SPRINT</span> - <span className="opacity-50 italic">Vi bygger och lanserar ett outbound-system för ert företag.</span>
+                       <span className="text-[#C4A265] font-bold">GTM ENGINEERING SPRINT</span> - <span className="opacity-50 italic">{t(ui.expansion.phase1)}</span>
                      </div>
                       <div className="text-sm font-medium text-white/80 uppercase tracking-[2px]">
                         <span className="text-[#C4A265] font-bold">GTM ENGINEERING + SALES ACCOUNTABILITY</span> - <span className="opacity-50 italic">{t(ui.expansion.phase2)}</span>
@@ -671,16 +671,16 @@ export default function App() {
                 <div className="mb-20">
                   <div className="font-mono text-[12px] uppercase tracking-[0.1em] text-white/80 flex flex-col gap-1">
                     <div className="flex justify-between items-center border-b border-white/20 pb-1">
-                      <span className="text-white/85">FÖRETAGSTYP:</span>
+                      <span className="text-white/85">{t(ui.qualification.companyType)}</span>
                       <span className="text-white">B2B</span>
                     </div>
                     <div className="flex justify-between items-center border-b border-white/20 pb-1 mt-2">
-                      <span className="text-white/85">SÄLJCYKEL:</span>
-                      <span className="text-white">OUTBOUND / AI-PERSONALISERAD</span>
+                      <span className="text-white/85">{t(ui.qualification.salesCycle)}</span>
+                      <span className="text-white">{t(ui.qualification.salesCycleValue)}</span>
                     </div>
                     <div className="flex justify-between items-center border-b border-white/20 pb-1 mt-2 mb-32">
-                      <span className="text-white/85">KAPACITET:</span>
-                      <span className="text-white">SÄLJTEAM ELLER FOUNDER-LED SALES</span>
+                      <span className="text-white/85">{t(ui.qualification.capacity)}</span>
+                      <span className="text-white">{t(ui.qualification.capacityValue)}</span>
                     </div>
                   </div>
                 </div>
@@ -694,11 +694,11 @@ export default function App() {
                 
                 <form className="space-y-6" onSubmit={handleAuditSubmit}>
                   {[
-                    { id: 'entity', label: "Företag", placeholder: "FöRETAGETS NAMN" },
-                    { id: 'revenueFY', label: "Din roll", placeholder: "TITEL" },
-                    { id: 'revenueMonthly', label: "Målgrupp (ICP)", placeholder: "VEM NI SÄLJER TILL" },
-                    { id: 'arrMrr', label: "Nuvarande outbound", placeholder: "VAD NI GÖR IDAG" },
-                    { id: 'mandate', label: "Mål", placeholder: "VAD VILL NI UPPNÅ?" }
+                    { id: 'entity', label: t(ui.qualification.fieldCompany), placeholder: t(ui.qualification.fieldCompanyPh) },
+                    { id: 'revenueFY', label: t(ui.qualification.fieldRole), placeholder: t(ui.qualification.fieldRolePh) },
+                    { id: 'revenueMonthly', label: t(ui.qualification.fieldIcp), placeholder: t(ui.qualification.fieldIcpPh) },
+                    { id: 'arrMrr', label: t(ui.qualification.fieldOutbound), placeholder: t(ui.qualification.fieldOutboundPh) },
+                    { id: 'mandate', label: t(ui.qualification.fieldGoal), placeholder: t(ui.qualification.fieldGoalPh) }
                   ].map((step, i) => (
                     <div key={i} className="mb-6">
                       <label className="text-[10px] uppercase tracking-[5px] text-white/80 font-black mb-3 block font-mono">{step.label}</label>
@@ -821,7 +821,7 @@ export default function App() {
             </div>
             <div className="flex items-center gap-6">
               <a
-                href={waLink("Hej Jonas! Jag vill boka 5 min om GTM Agent Mail.")}
+                href={waLink(t(ui.qualification.whatsappMessage))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="opacity-20 hover:opacity-100 transition-all duration-700"
