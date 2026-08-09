@@ -170,6 +170,13 @@ export default function App() {
   const [auditStatus, setAuditStatus] = useState<"IDLE" | "TRANSMITTING" | "COMPLETED">("IDLE");
   const [currentHash, setCurrentHash] = useState(window.location.hash || "#/");
 
+  const scrollToSection = (id: string) => {
+    window.location.hash = "#/";
+    setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }, 10);
+  };
+
   const intelligenceArticles = useMemo(() => getIntelligenceArticles(lang), [lang]);
 
   useEffect(() => {
@@ -289,10 +296,10 @@ export default function App() {
             <img src="hylten-gear.png" className="h-4 w-auto grayscale invert opacity-50 group-hover:opacity-100 transition-opacity" alt="Gear" />
           </a>
           <div className="hidden md:flex gap-8 text-[10px] uppercase tracking-[4px] text-white/70 items-center">
-            <a href="#alpha" className="hover:text-white transition-colors duration-500">GTM AGENT MAIL</a>
-            <a href="#studio" className="hover:text-white transition-colors duration-500">{t(ui.nav.expansion)}</a>
-            <a href="#apply" className="hover:text-white transition-colors duration-500">{t(ui.nav.audit)}</a>
-            <a href="#/intelligence" className={`hover:text-white transition-colors duration-500 ${currentHash.startsWith('#/intelligence') ? 'text-[#C4A265] font-black' : ''}`}>INTELLIGENCE</a>
+            <a href="#alpha" onClick={(e) => { e.preventDefault(); scrollToSection('alpha'); }} className="hover:text-white transition-colors duration-500">GTM AGENT MAIL</a>
+            <a href="#studio" onClick={(e) => { e.preventDefault(); scrollToSection('studio'); }} className="hover:text-white transition-colors duration-500">{t(ui.nav.expansion)}</a>
+            <a href="#apply" onClick={(e) => { e.preventDefault(); scrollToSection('apply'); }} className="hover:text-white transition-colors duration-500">{t(ui.nav.audit)}</a>
+            <a href="#/intelligence" onClick={(e) => { e.preventDefault(); window.location.hash = "#/intelligence"; }} className={`hover:text-white transition-colors duration-500 ${currentHash.startsWith('#/intelligence') ? 'text-[#C4A265] font-black' : ''}`}>INTELLIGENCE</a>
           </div>
         </div>
         <div className="hidden md:flex gap-6 text-[10px] uppercase tracking-[4px] text-white/70 items-center">
@@ -355,9 +362,9 @@ export default function App() {
           <button onClick={() => { setShowMobileMenu(false); setShowQr(true); window.location.hash = 'qr'; }} className="text-[11px] uppercase tracking-[6px] text-white/85 hover:text-white transition-colors">QR Code</button>
           <a href={waLink(t(ui.qualification.whatsappMessage))} target="_blank" rel="noopener noreferrer" className="text-[11px] uppercase tracking-[6px] text-[#C4A265] hover:text-white transition-colors font-bold">Contact</a>
           <div className="w-12 h-px bg-white/10 my-4"></div>
-          <a href="#alpha" onClick={() => { setShowMobileMenu(false); window.location.hash = "#/"; }} className="text-[11px] uppercase tracking-[6px] text-white/75 hover:text-white transition-colors">GTM Agent Mail</a>
-          <a href="#studio" onClick={() => { setShowMobileMenu(false); window.location.hash = "#/"; }} className="text-[11px] uppercase tracking-[6px] text-white/75 hover:text-white transition-colors">{t(ui.nav.expansion)}</a>
-          <a href="#apply" onClick={() => { setShowMobileMenu(false); window.location.hash = "#/"; }} className="text-[11px] uppercase tracking-[6px] text-white/75 hover:text-white transition-colors">{t(ui.nav.audit)}</a>
+          <a href="#alpha" onClick={() => { setShowMobileMenu(false); window.location.hash = "#/"; setTimeout(() => { document.getElementById('alpha')?.scrollIntoView({ behavior: 'smooth' }); }, 50); }} className="text-[11px] uppercase tracking-[6px] text-white/75 hover:text-white transition-colors">GTM Agent Mail</a>
+          <a href="#studio" onClick={() => { setShowMobileMenu(false); window.location.hash = "#/"; setTimeout(() => { document.getElementById('studio')?.scrollIntoView({ behavior: 'smooth' }); }, 50); }} className="text-[11px] uppercase tracking-[6px] text-white/75 hover:text-white transition-colors">{t(ui.nav.expansion)}</a>
+          <a href="#apply" onClick={() => { setShowMobileMenu(false); window.location.hash = "#/"; setTimeout(() => { document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth' }); }, 50); }} className="text-[11px] uppercase tracking-[6px] text-white/75 hover:text-white transition-colors">{t(ui.nav.audit)}</a>
           <a href="#/intelligence" onClick={() => setShowMobileMenu(false)} className="text-[11px] uppercase tracking-[6px] text-[#C4A265] hover:text-white transition-colors font-bold">Intelligence</a>
         </div>
       )}
