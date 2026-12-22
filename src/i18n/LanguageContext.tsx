@@ -14,8 +14,14 @@ const LanguageContext = createContext<LanguageContextType>({
   t: (s) => s.en,
 });
 
+const initialLanguage = (): Language => {
+  const param = new URLSearchParams(window.location.search).get("lang");
+  if (param === "en" || param === "sv") return param;
+  return navigator.language.toLowerCase().startsWith("sv") ? "sv" : "en";
+};
+
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [lang, setLang] = useState<Language>("sv");
+  const [lang, setLang] = useState<Language>(initialLanguage);
 
   const t = useCallback(
     (strings: { en: string; sv: string }) => strings[lang],
